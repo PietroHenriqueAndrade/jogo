@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Painel Administrativo</h2>
+<div class="game-grid">
+    {% for u in usuarios %}
+    <div class="game-card">
+        <h3 style="color: var(--accent)">👤 {{ u.username }}</h3>
+        <p><strong>Favoritos:</strong></p>
+        <ul>
+            {% for fav in u.jogos_favoritos %}
+                <li>{{ fav.title }}</li>
+            {% else %}
+                <li>Nenhum favorito.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

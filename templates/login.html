@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-form">
+    <h2>Acesso</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<p style="color: var(--accent-pink); text-align: center;">{{ messages[0] }}</p>{% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('login') }}">
+        <input type="text" name="username" placeholder="Usuário" required>
+        <input type="password" name="password" placeholder="Senha" required>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+    <a href="{{ url_for('registro') }}" class="btn btn-outline">Criar Nova Conta</a>
+</div>
+{% endblock %}

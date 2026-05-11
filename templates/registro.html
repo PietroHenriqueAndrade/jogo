@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-form">
+    <h2>Registro</h2>
+    <form method="POST" action="{{ url_for('registro') }}">
+        <input type="text" name="username" placeholder="Escolha um Usuário" required>
+        <input type="password" name="password" placeholder="Crie uma Senha" required>
+        <button type="submit" class="btn btn-primary">Cadastrar</button>
+    </form>
+    <a href="{{ url_for('login') }}" class="btn btn-outline">Voltar ao Login</a>
+</div>
+{% endblock %}

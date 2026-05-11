@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap');
+
+:root {
+    --bg-dark: #05070a;
+    --card-glass: rgba(20, 25, 35, 0.75);
+    --accent-blue: #00d4ff;
+    --accent-pink: #ff007a;
+    --text-primary: #ffffff;
+    --neon-glow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+body {
+    background: radial-gradient(circle at center, #111721 0%, var(--bg-dark) 100%);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Navbar */
+nav {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--accent-blue);
+    box-shadow: var(--neon-glow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav h1 {
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+/* Containers de Auth (Login e Registro) */
+.auth-form {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 40px;
+    background: var(--card-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+    border-top: 2px solid var(--accent-blue);
+}
+
+.auth-form h2 {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: var(--neon-glow);
+    outline: none;
+}
+
+/* Botões */
+.btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--accent-blue), #0077ff);
+    color: #000;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--neon-glow);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    margin-top: 15px;
+}
+
+.btn-outline:hover { background: rgba(0, 212, 255, 0.1); }
+
+/* Catálogo */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px 5%;
+}
+
+.game-card {
+    background: var(--card-glass);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.4s;
+    position: relative;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+}
+
+.game-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: 0.4s;
+}
+
+.game-card:hover img { opacity: 1; }
+
+.game-info { padding: 20px; }
+.game-info h3 { font-family: 'Orbitron', sans-serif; margin: 0 0 10px; color: var(--accent-blue); }
+.game-info p { color: #8b949e; font-size: 0.95rem; margin-bottom: 20px; min-height: 45px; }
